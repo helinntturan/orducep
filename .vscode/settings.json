@@ -1,0 +1,6 @@
+{
+  "java.import.gradle.enabled": false,
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.showBuildStatusOnStart.enabled": false,
+  "java.project.importOnFirstTimeStartup": "disabled"
+}
