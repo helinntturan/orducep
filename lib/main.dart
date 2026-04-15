@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
-import 'screens/login_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/auth.service.dart';
 import 'utils/theme.dart';
+import 'package:flutter/foundation.dart'; // for kIsWeb
+import 'package:flutter_stripe/flutter_stripe.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb) {
+    Stripe.publishableKey = 'pk_test_TYooMQauvdEDq54NiTphI7jx'; // Stripe Official Testing Key
+    await Stripe.instance.applySettings();
+  }
   final authService = AuthService();
   await authService.initAuth();
   runApp(OrduCepApp(authService: authService));
@@ -21,7 +27,7 @@ class OrduCepApp extends StatelessWidget {
       title: 'OrduCep Mobile',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
-      home: LoginScreen(authService: authService),
+      home: SplashScreen(authService: authService),
     );
   }
 }

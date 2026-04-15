@@ -45,7 +45,7 @@ class AuthService {
     try {
       final response = await http.post(
         Uri.parse('${Constants.apiUrl}/Auth/login'),
-        headers: {'Content-Type': 'application/json'},
+        headers: Constants.headers,
         body: jsonEncode({
           'identityNumber': identityNo,
           'password': password,
@@ -87,7 +87,7 @@ class AuthService {
 
       final response = await http.post(
         Uri.parse('${Constants.apiUrl}/Auth/register'),
-        headers: {'Content-Type': 'application/json'},
+        headers: Constants.headers,
         body: jsonEncode(body),
       );
 
@@ -109,7 +109,7 @@ class AuthService {
     try {
       final response = await http.post(
         Uri.parse('${Constants.apiUrl}/Auth/change-password'),
-        headers: {'Content-Type': 'application/json'},
+        headers: Constants.headers,
         body: jsonEncode({
           'userId': _loggedInUser!.id,
           'currentPassword': currentPassword,

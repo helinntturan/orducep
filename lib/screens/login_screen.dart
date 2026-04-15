@@ -1,5 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:video_player/video_player.dart';
 import '../models/user.model.dart';
 import '../services/auth.service.dart';
 import '../utils/theme.dart';
@@ -18,6 +20,9 @@ class _LoginScreenState extends State<LoginScreen> {
   bool isLoginMode = true;
   bool isRelative = false;
   bool isLoading = false;
+  bool _obscurePassword = true;
+  String? _errorMessage;
+  VideoPlayerController? _videoController;
   
   final TextEditingController _tcController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -30,6 +35,22 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    _videoController = VideoPlayerController.networkUrl(
+      Uri.parse('https://cdn.pixabay.com/video/2016/09/21/5325-182370720_large.mp4')
+    )..initialize().then((_) {
+        _videoController!.setLooping(true);
+        _videoController!.setVolume(0.0);
+        _videoController!.play();
+        if (mounted) setState(() {});
+      }).catchError((_) { /* Sessizce yoksay, fallback çalışır */ });
+  }
+
+  @override
+  void dispose() {
+    _videoController?.dispose();
+    _tcController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   void navigateToNextScreen() {
@@ -72,19 +93,39 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Widget _buildTextField({required String hintText, bool isPassword = false, required Function(String) onChanged, TextEditingController? controller, TextInputType? keyboardType, int? maxLength}) {
+  Widget _buildTextField({
+    required String hintText, 
+    bool isPassword = false, 
+    required Function(String) onChanged, 
+    TextEditingController? controller, 
+    TextInputType? keyboardType, 
+    int? maxLength,
+    IconData? prefixIcon,
+  }) {
      return TextField(
         controller: controller,
-        onChanged: onChanged,
-        obscureText: isPassword,
+        onChanged: (v) {
+          if (_errorMessage != null) setState(() => _errorMessage = null);
+          onChanged(v);
+        },
+        obscureText: isPassword && _obscurePassword,
         keyboardType: keyboardType,
         maxLength: maxLength,
         style: const TextStyle(fontSize: 14),
         decoration: InputDecoration(
           hintText: hintText,
+          prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: AppTheme.gold.withAlpha(128), size: 20) : null,
+          suffixIcon: isPassword ? IconButton(
+            icon: Icon(
+              _obscurePassword ? Icons.visibility_off : Icons.visibility,
+              color: AppTheme.textMuted,
+              size: 20,
+            ),
+            onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+          ) : null,
           counterText: '',
           filled: true,
-          fillColor: Colors.black.withOpacity(0.3),
+          fillColor: Colors.black.withAlpha(102),
         ),
      );
   }
@@ -97,7 +138,10 @@ class _LoginScreenState extends State<LoginScreen> {
         );
      }
      return ElevatedButton(
-       onPressed: isLoading ? () {} : onPressed,
+       onPressed: isLoading ? () {} : () {
+         HapticFeedback.lightImpact();
+         onPressed();
+       },
        style: ElevatedButton.styleFrom(
          minimumSize: const Size(double.infinity, 54),
          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -109,23 +153,49 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildLoginBox() {
-    return Column(
-      children: [
-        _buildTextField(hintText: 'T.C. Kimlik No', controller: _tcController, keyboardType: TextInputType.number, maxLength: 11, onChanged: (v){}),
-        const SizedBox(height: 16),
-        _buildTextField(hintText: 'Şifre', controller: _passwordController, isPassword: true, onChanged: (v){}),
-        const SizedBox(height: 32),
-        _buildButton(label: 'GİRİŞ YAP', onPressed: () => _handleLogin('user')),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(child: _buildButton(label: 'Yönetici Girişi', isPrimary: false, onPressed: () => _handleLogin('admin'))),
-            const SizedBox(width: 12),
-            Expanded(child: _buildButton(label: 'Yeni Hesap', isPrimary: false, onPressed: () => setState(() => isLoginMode = false))),
-          ],
-        ),
-      ],
-    );
+         return Column(
+           children: [
+             _buildTextField(
+               hintText: 'T.C. Kimlik No', 
+               controller: _tcController, 
+               keyboardType: TextInputType.number, 
+               maxLength: 11, 
+               prefixIcon: Icons.badge_outlined,
+               onChanged: (v){},
+             ),
+             const SizedBox(height: 16),
+             _buildTextField(
+               hintText: 'Şifre', 
+               controller: _passwordController, 
+               isPassword: true, 
+               prefixIcon: Icons.lock_outline,
+               onChanged: (v){},
+             ),
+             const SizedBox(height: 24),
+             if (_errorMessage != null)
+           Padding(
+             padding: const EdgeInsets.only(bottom: 16.0),
+             child: Text(_errorMessage!, style: const TextStyle(color: AppTheme.danger, fontSize: 12)),
+           ),
+         _buildButton(label: 'GİRİŞ YAP', onPressed: () => _handleLogin('user')),
+         const SizedBox(height: 16),
+         Row(
+           children: [
+             Expanded(child: _buildButton(label: 'Yönetici Girişi', isPrimary: false, onPressed: () {
+               setState(() => _errorMessage = null);
+               _handleLogin('admin');
+             })),
+             const SizedBox(width: 12),
+             Expanded(child: _buildButton(label: 'Yeni Hesap', isPrimary: false, onPressed: () {
+               setState(() {
+                 isLoginMode = false;
+                 _errorMessage = null;
+               });
+             })),
+           ],
+         ),
+       ],
+     );
   }
 
   Widget _buildRegisterBox() {
@@ -140,11 +210,11 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const Text('KİŞİSEL BİLGİLER', style: TextStyle(color: AppTheme.gold, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.2)),
                 const SizedBox(height: 16),
-                _buildTextField(hintText: 'Ad *', onChanged: (v) => _registerForm.firstName = v),
+                 _buildTextField(hintText: 'Ad *', prefixIcon: Icons.person_outline, onChanged: (v) => _registerForm.firstName = v),
                 const SizedBox(height: 12),
-                _buildTextField(hintText: 'Soyad *', onChanged: (v) => _registerForm.lastName = v),
+                _buildTextField(hintText: 'Soyad *', prefixIcon: Icons.person_outline, onChanged: (v) => _registerForm.lastName = v),
                 const SizedBox(height: 12),
-                _buildTextField(hintText: 'T.C. Kimlik Numarası *', keyboardType: TextInputType.number, maxLength: 11, onChanged: (v) => _registerForm.identityNumber = v),
+                _buildTextField(hintText: 'T.C. Kimlik Numarası *', prefixIcon: Icons.badge_outlined, keyboardType: TextInputType.number, maxLength: 11, onChanged: (v) => _registerForm.identityNumber = v),
                 
                 const SizedBox(height: 24),
                 const Text('HAK SAHİPLİĞİ', style: TextStyle(color: AppTheme.gold, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.2)),
@@ -154,7 +224,7 @@ class _LoginScreenState extends State<LoginScreen> {
                      Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: !isRelative ? AppTheme.gold : Colors.white.withOpacity(0.05),
+                          backgroundColor: !isRelative ? AppTheme.gold : Colors.white.withAlpha(13),
                           foregroundColor: !isRelative ? AppTheme.bgPrimary : AppTheme.textPrimary,
                           minimumSize: const Size(0, 44),
                         ),
@@ -166,7 +236,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: isRelative ? AppTheme.gold : Colors.white.withOpacity(0.05),
+                          backgroundColor: isRelative ? AppTheme.gold : Colors.white.withAlpha(13),
                           foregroundColor: isRelative ? AppTheme.bgPrimary : AppTheme.textPrimary,
                           minimumSize: const Size(0, 44),
                         ),
@@ -215,12 +285,24 @@ class _LoginScreenState extends State<LoginScreen> {
       backgroundColor: AppTheme.bgPrimary,
       body: Stack(
         children: [
-          // Background Image
+          // Background Image / VIP Video
           Positioned.fill(
-            child: Image.asset(
-              'assets/login_bg.png',
-              fit: BoxFit.cover,
-            ),
+            child: _videoController != null && _videoController!.value.isInitialized
+                ? SizedBox.expand(
+                    child: FittedBox(
+                      fit: BoxFit.cover,
+                      child: SizedBox(
+                        width: _videoController!.value.size.width,
+                        height: _videoController!.value.size.height,
+                        child: VideoPlayer(_videoController!),
+                      ),
+                    ),
+                  )
+                : Image.asset(
+                    'assets/login_bg.png',
+                    fit: BoxFit.cover,
+                    errorBuilder: (ctx, err, stack) => Container(color: AppTheme.bgPrimary),
+                  ),
           ),
           // Gradient Overlay
           Positioned.fill(
@@ -230,8 +312,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    AppTheme.bgPrimary.withOpacity(0.7),
-                    AppTheme.bgPrimary.withOpacity(0.9),
+                    AppTheme.bgPrimary.withAlpha(179),
+                    AppTheme.bgPrimary.withAlpha(230),
                     AppTheme.bgPrimary,
                   ],
                 ),
@@ -248,9 +330,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(32),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.05),
+                      color: Colors.white.withAlpha(13),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: Colors.white.withOpacity(0.1)),
+                      border: Border.all(color: Colors.white.withAlpha(26)),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
