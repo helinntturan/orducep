@@ -1,0 +1,64 @@
+<div class="layout-container">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="hamburger-btn" (click)="isSidebarOpen = true">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </button>
+    <div class="nav-title" (click)="navigateTo('home')" style="cursor: pointer; flex: 1">
+      {{ ordueviName || 'OrduCep' }}
+    </div>
+    <button
+      class="btn btn-outline"
+      style="padding: 0.35rem 0.75rem; font-size: 0.78rem"
+      (click)="changeOrduevi()"
+    >
+      Tesis Değiştir
+    </button>
+    <span
+      *ngIf="authService.loggedInUser"
+      class="nav-user-info"
+      style="cursor: pointer"
+      (click)="navigateTo('profile')"
+      title="Profilim"
+    >
+      👤 {{ authService.loggedInUser.firstName }} {{ authService.loggedInUser.lastName }}
+    </span>
+  </nav>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" *ngIf="isSidebarOpen" (click)="isSidebarOpen = false"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" [class.open]="isSidebarOpen">
+    <div class="sidebar-header">
+      <h2>Hizmetler</h2>
+      <button class="close-btn" (click)="isSidebarOpen = false">✕</button>
+    </div>
+    <ul class="sidebar-menu">
+      <li [class.active]="currentView === 'home'" (click)="navigateTo('home')">🏠 Ana Sayfa</li>
+      <li
+        *ngFor="let f of facilities"
+        [class.active]="currentView === f.id"
+        (click)="navigateTo(f.id)"
+      >
+        <span class="dot"></span> {{ f.name }}
+      </li>
+      <li
+        [class.active]="currentView === 'profile'"
+        (click)="navigateTo('profile')"
+        style="margin-top: auto; border-top: 1px solid var(--border); padding-top: 1rem"
+      >
+        👤 Profilim
+      </li>
+      <li style="color: var(--warning)" (click)="changeOrduevi()">↩ Tesis Değiştir</li>
+      <li style="color: var(--danger)" (click)="logout()">Çıkış Yap</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

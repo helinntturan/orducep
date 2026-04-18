@@ -1,0 +1,721 @@
+<!-- ═══ ADMIN: Tesis Detay Yönetimi ═══ -->
+<div
+  *ngIf="editingOrdueviId"
+  style="min-height: 100vh; background: var(--bg-primary); position: relative; z-index: 1"
+>
+  <!-- Top Bar -->
+  <header
+    style="
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 10, 19, 0.8);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    "
+  >
+    <div style="display: flex; align-items: center; gap: 1rem">
+      <img src="/logo.png" alt="" style="width: 40px; opacity: 0.8" />
+      <div>
+        <div
+          style="
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.15rem;
+          "
+        >
+          Tesis Yönetimi
+        </div>
+        <div style="color: var(--gold); font-weight: 700; font-size: 1.05rem">
+          {{ currentEditingObj?.name }}
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-outline" (click)="editingOrdueviId = null">← Geri Dön</button>
+  </header>
+
+  <div style="max-width: 1000px; margin: 0 auto; padding: 2rem">
+    <!-- Add Facility Card -->
+    <div
+      style="
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: var(--gold-gradient);
+          opacity: 0.25;
+        "
+      ></div>
+      <h3
+        style="
+          color: var(--gold);
+          font-size: 1rem;
+          font-weight: 700;
+          margin-bottom: 1.25rem;
+          letter-spacing: 0.5px;
+        "
+      >
+        Yeni Hizmet Birimi Ekle
+      </h3>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr 1fr auto;
+          gap: 0.75rem;
+          align-items: end;
+        "
+      >
+        <div>
+          <label
+            style="
+              display: block;
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 0.3rem;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            "
+            >Birim Adı</label
+          >
+          <input
+            class="login-input"
+            placeholder="Örn: Erkek Kuaförü"
+            [(ngModel)]="newFacilityName"
+          />
+        </div>
+        <div>
+          <label
+            style="
+              display: block;
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 0.3rem;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            "
+            >Tip</label
+          >
+          <select class="login-input" [(ngModel)]="newFacilityIsAppointment">
+            <option value="true">Randevulu</option>
+            <option value="false">Randevusuz</option>
+          </select>
+        </div>
+        <div>
+          <label
+            style="
+              display: block;
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 0.3rem;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            "
+            >Açılış</label
+          >
+          <input class="login-input" placeholder="08:00" [(ngModel)]="newFacilityOpen" />
+        </div>
+        <div>
+          <label
+            style="
+              display: block;
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 0.3rem;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            "
+            >Kapanış</label
+          >
+          <input class="login-input" placeholder="17:00" [(ngModel)]="newFacilityClose" />
+        </div>
+        <button class="btn btn-primary" (click)="handleAddFacility()">Ekle</button>
+      </div>
+    </div>
+
+    <!-- Existing Facilities List -->
+    <div
+      style="
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: var(--gold-gradient);
+          opacity: 0.25;
+        "
+      ></div>
+      <h3 style="color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem">
+        Mevcut Hizmet Birimleri ({{ currentFacilities.length }})
+      </h3>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+        <div
+          *ngFor="let fac of currentFacilities; let i = index; trackBy: trackByIdx"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+          "
+        >
+          <div>
+            <div style="font-weight: 600; margin-bottom: 0.2rem">{{ i + 1 }}. {{ fac.name }}</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted)">
+              {{ fac.hours?.weekdayOpen || '-' }} –
+              {{ fac.hours?.weekdayClose || '-' }} &nbsp;·&nbsp;
+              <span
+                [style.color]="fac.isAppointmentBased ? 'var(--success)' : 'var(--warning)'"
+              >
+                {{ fac.isAppointmentBased ? 'Randevulu' : 'Randevusuz' }}
+              </span>
+            </div>
+          </div>
+          <button
+            class="btn btn-outline"
+            style="padding: 0.4rem 0.8rem; font-size: 0.82rem"
+            (click)="openEditFacility(fac)"
+          >
+            Düzenle
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facility Edit Modal -->
+  <div class="modal-overlay" *ngIf="editingFacility" (click)="editingFacility = null">
+    <div
+      class="modal-content custom-scroll"
+      (click)="$event.stopPropagation()"
+      style="max-width: 1000px; width: 95%; max-height: 90vh; overflow-y: auto"
+    >
+      <div
+        style="
+          border-bottom: 1px solid var(--border);
+          padding-bottom: 1rem;
+          margin-bottom: 2rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div>
+          <h2 style="font-size: 1.3rem">{{ editingFacility.name }}</h2>
+          <p style="margin: 0; font-size: 0.88rem">
+            Tesisin kurallarını ve fiyatlandırmasını yapılandırın.
+          </p>
+        </div>
+        <button
+          class="btn btn-outline"
+          (click)="editingFacility = null"
+          style="min-width: auto; padding: 0.4rem 0.8rem"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="admin-modal-grid">
+        <!-- Left: Visual & Staff -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem">
+          <div class="admin-setting-section">
+            <div class="admin-setting-title">Vitrin & Açıklama</div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start">
+              <div style="flex: 1">
+                <label
+                  style="
+                    color: var(--text-muted);
+                    font-size: 0.78rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                  "
+                  >Görsel</label
+                >
+                <div class="upload-area" style="margin-top: 0.35rem">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    id="facility-image-upload"
+                    style="display: none"
+                    (change)="handleImageUpload($event)"
+                  />
+                  <label for="facility-image-upload" class="upload-btn">
+                    <span class="upload-icon">📷</span>
+                    <span>Fotoğraf Yükle</span>
+                  </label>
+                  <button
+                    *ngIf="editingFacility.image"
+                    class="btn btn-outline"
+                    style="
+                      padding: 0.3rem 0.6rem;
+                      font-size: 0.72rem;
+                      color: var(--danger);
+                      border-color: rgba(239, 68, 68, 0.2);
+                      margin-top: 0.4rem;
+                    "
+                    (click)="editingFacility.image = ''"
+                  >
+                    Görseli Kaldır
+                  </button>
+                </div>
+              </div>
+              <div
+                *ngIf="editingFacility.image"
+                class="upload-preview"
+                [style.background-image]="'url(' + editingFacility.image + ')'"
+                style="
+                  width: 100px;
+                  height: 100px;
+                  border-radius: var(--radius-sm);
+                  background-size: cover;
+                  background-position: center;
+                  border: 2px solid var(--border-strong);
+                  flex-shrink: 0;
+                  box-shadow: var(--shadow-md);
+                "
+              ></div>
+            </div>
+            <label
+              style="
+                color: var(--text-muted);
+                font-size: 0.78rem;
+                margin-top: 1rem;
+                display: block;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+              "
+              >Tanıtım Metni</label
+            >
+            <textarea
+              class="login-input"
+              style="resize: none; height: 90px; margin-top: 0.2rem"
+              [(ngModel)]="editingFacility.desc"
+              placeholder="Açıklama..."
+            ></textarea>
+          </div>
+
+          <div class="admin-setting-section">
+            <div class="admin-setting-title">
+              Personel ({{ editingFacility.staff?.length || 0 }})
+            </div>
+            <div
+              *ngFor="let st of editingFacility.staff; let idx = index; trackBy: trackByIdx"
+              style="display: flex; gap: 0.4rem; margin-bottom: 0.4rem"
+            >
+              <input
+                type="text"
+                class="login-input"
+                style="flex: 1; padding: 0.7rem"
+                [ngModel]="st"
+                (ngModelChange)="editingFacility.staff[idx] = $event"
+                placeholder="Rütbe / İsim"
+              />
+              <button
+                class="btn btn-outline"
+                style="
+                  color: var(--danger);
+                  border-color: rgba(239, 68, 68, 0.2);
+                  padding: 0.4rem 0.6rem;
+                "
+                (click)="removeStaff(idx)"
+              >
+                ✕
+              </button>
+            </div>
+            <button
+              class="btn btn-outline"
+              style="
+                border-style: dashed;
+                width: 100%;
+                margin-top: 0.4rem;
+                color: var(--gold);
+                border-color: var(--gold-dark);
+                opacity: 0.7;
+              "
+              (click)="addStaff()"
+            >
+              + Personel Ekle
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Hours & Pricing -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem">
+          <div class="admin-setting-section">
+            <div class="admin-setting-title">Mesai Saatleri</div>
+            <label style="color: var(--text-muted); font-size: 0.78rem">Hafta İçi</label>
+            <div style="display: flex; gap: 0.75rem; margin: 0.3rem 0 1rem">
+              <input
+                type="text"
+                class="login-input"
+                placeholder="08:00"
+                [(ngModel)]="editingFacility.hours!.weekdayOpen"
+              />
+              <input
+                type="text"
+                class="login-input"
+                placeholder="17:00"
+                [(ngModel)]="editingFacility.hours!.weekdayClose"
+              />
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <label style="color: var(--text-muted); font-size: 0.78rem">Hafta Sonu</label>
+              <label
+                style="
+                  font-size: 0.76rem;
+                  color: var(--danger);
+                  display: flex;
+                  align-items: center;
+                  gap: 0.3rem;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                <input type="checkbox" [(ngModel)]="editingFacility.hours!.weekendClosed" /> Kapalı
+              </label>
+            </div>
+            <div
+              style="display: flex; gap: 0.75rem; margin: 0.3rem 0 1rem"
+              [style.opacity]="editingFacility.hours?.weekendClosed ? '.3' : '1'"
+              [style.pointer-events]="editingFacility.hours?.weekendClosed ? 'none' : 'auto'"
+            >
+              <input
+                type="text"
+                class="login-input"
+                placeholder="Açılış"
+                [(ngModel)]="editingFacility.hours!.weekendOpen"
+              />
+              <input
+                type="text"
+                class="login-input"
+                placeholder="Kapanış"
+                [(ngModel)]="editingFacility.hours!.weekendClose"
+              />
+            </div>
+            <label style="color: var(--text-muted); font-size: 0.78rem">Kapalı Günler</label>
+            <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.3rem">
+              <label
+                *ngFor="let day of days"
+                [style.padding]="'.25rem .55rem'"
+                [style.border-radius]="'var(--radius-xs)'"
+                [style.border]="
+                  '1px solid ' + (isDayClosed(day) ? 'var(--danger)' : 'var(--border)')
+                "
+                [style.background-color]="isDayClosed(day) ? 'var(--danger-bg)' : 'var(--bg-input)'"
+                [style.color]="isDayClosed(day) ? '#fca5a5' : 'var(--text-muted)'"
+                style="cursor: pointer; font-size: 0.82rem; user-select: none; transition: all 0.2s"
+              >
+                <input
+                  type="checkbox"
+                  style="display: none"
+                  [checked]="isDayClosed(day)"
+                  (change)="toggleClosedDay(day)"
+                />
+                {{ day }}
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-setting-section">
+            <div class="admin-setting-title">Hizmetler & Fiyatlar</div>
+            <div
+              *ngFor="let srv of editingFacility.services; let idx = index; trackBy: trackByIdx"
+              style="display: flex; gap: 0.4rem; margin-bottom: 0.4rem"
+            >
+              <input
+                type="text"
+                class="login-input"
+                style="flex: 2; padding: 0.7rem"
+                [(ngModel)]="srv.serviceName"
+                placeholder="Hizmet"
+              />
+              <div style="position: relative; flex: 1">
+                <input
+                  type="number"
+                  class="login-input"
+                  style="width: 100%; padding: 0.7rem; padding-right: 2rem"
+                  [(ngModel)]="srv.price"
+                  placeholder="₺"
+                />
+                <span
+                  style="
+                    position: absolute;
+                    right: 0.6rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: var(--text-muted);
+                    font-size: 0.75rem;
+                  "
+                  >TL</span
+                >
+              </div>
+              <button
+                class="btn btn-outline"
+                style="
+                  color: var(--danger);
+                  border-color: rgba(239, 68, 68, 0.2);
+                  padding: 0.4rem 0.6rem;
+                "
+                (click)="removeService(idx)"
+              >
+                ✕
+              </button>
+            </div>
+            <button
+              class="btn btn-outline"
+              style="
+                border-style: dashed;
+                width: 100%;
+                margin-top: 0.4rem;
+                color: var(--success);
+                border-color: rgba(16, 185, 129, 0.3);
+                opacity: 0.8;
+              "
+              (click)="addServiceRow()"
+            >
+              + Fiyat Satırı
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save / Cancel -->
+      <div
+        style="
+          display: flex;
+          gap: 1rem;
+          justify-content: flex-end;
+          margin-top: 2rem;
+          padding-top: 1.25rem;
+          border-top: 1px solid var(--border);
+        "
+      >
+        <button class="btn btn-outline" (click)="editingFacility = null">İptal</button>
+        <button class="btn btn-primary" style="min-width: 200px" (click)="saveEditFacility()">
+          Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN: Ana Liste ═══ -->
+<div
+  *ngIf="!editingOrdueviId"
+  style="min-height: 100vh; background: var(--bg-primary); position: relative; z-index: 1"
+>
+  <header
+    style="
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 10, 19, 0.8);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    "
+  >
+    <div style="display: flex; align-items: center; gap: 1rem">
+      <img src="/logo.png" alt="" style="width: 40px; opacity: 0.8" />
+      <div>
+        <div
+          style="
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+          "
+        >
+          Admin Panel
+        </div>
+        <div style="color: var(--gold); font-weight: 700">Süper Yönetici</div>
+      </div>
+    </div>
+    <button
+      class="btn btn-outline"
+      style="border-color: rgba(239, 68, 68, 0.3); color: var(--danger)"
+      (click)="logout()"
+    >
+      Çıkış Yap
+    </button>
+  </header>
+
+  <div style="max-width: 1000px; margin: 0 auto; padding: 2rem">
+    <!-- Search -->
+    <div style="margin-bottom: 1.5rem">
+      <input
+        type="text"
+        class="login-input"
+        style="border-radius: var(--radius-full); padding: 1rem 1.5rem"
+        placeholder="🔍 Orduevi ara..."
+        [(ngModel)]="adminSearchQuery"
+      />
+    </div>
+
+    <!-- Add Orduevi -->
+    <div
+      style="
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: var(--gold-gradient);
+          opacity: 0.25;
+        "
+      ></div>
+      <h3 style="color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem">
+        Yeni Orduevi Ekle
+      </h3>
+      <div style="display: flex; gap: 0.75rem; align-items: end">
+        <div style="flex: 2">
+          <label
+            style="
+              display: block;
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 0.3rem;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            "
+            >Tesis Adı</label
+          >
+          <input
+            class="login-input"
+            placeholder="Örn: Sivas Orduevi"
+            [(ngModel)]="newOrdueviName"
+          />
+        </div>
+        <div style="flex: 1">
+          <label
+            style="
+              display: block;
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 0.3rem;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            "
+            >Konum</label
+          >
+          <input class="login-input" placeholder="Merkez / Sivas" [(ngModel)]="newOrdueviLoc" />
+        </div>
+        <button class="btn btn-primary" (click)="handleAddOrduevi()">Ekle</button>
+      </div>
+    </div>
+
+    <!-- Orduevi List -->
+    <div
+      style="
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: var(--gold-gradient);
+          opacity: 0.25;
+        "
+      ></div>
+      <h3 style="color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem">
+        Kayıtlı Tesisler ({{ filteredAdminOrduevis.length }})
+      </h3>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+        <div
+          *ngFor="let o of filteredAdminOrduevis; trackBy: trackByIdx"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+          "
+        >
+          <div>
+            <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.15rem">
+              {{ o.name }}
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted)">{{ o.location || o.address || '' }}</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem">
+            <button
+              class="btn btn-primary"
+              style="padding: 0.4rem 0.8rem; font-size: 0.82rem"
+              (click)="openManage(o.id)"
+            >
+              Yönet
+            </button>
+            <button
+              class="btn btn-outline"
+              style="
+                padding: 0.4rem 0.8rem;
+                font-size: 0.82rem;
+                color: var(--danger);
+                border-color: rgba(239, 68, 68, 0.2);
+              "
+              (click)="handleDeleteOrduevi(o.id)"
+            >
+              Sil
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

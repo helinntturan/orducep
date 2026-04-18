@@ -1,0 +1,62 @@
+/home/keremduz/OrduCep/OrduCep.Application/bin/Debug/net8.0/OrduCep.Application.deps.json
+/home/keremduz/OrduCep/OrduCep.Application/bin/Debug/net8.0/OrduCep.Application.dll
+/home/keremduz/OrduCep/OrduCep.Application/bin/Debug/net8.0/OrduCep.Application.pdb
+/home/keremduz/OrduCep/OrduCep.Application/bin/Debug/net8.0/OrduCep.Domain.dll
+/home/keremduz/OrduCep/OrduCep.Application/bin/Debug/net8.0/OrduCep.Domain.pdb
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.csproj.AssemblyReference.cache
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.GeneratedMSBuildEditorConfig.editorconfig
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.AssemblyInfoInputs.cache
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.AssemblyInfo.cs
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.csproj.CoreCompileInputs.cache
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep..CA8BDEA1.Up2Date
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.dll
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/refint/OrduCep.Application.dll
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/OrduCep.Application.pdb
+/home/keremduz/OrduCep/OrduCep.Application/obj/Debug/net8.0/ref/OrduCep.Application.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.deps.json
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.sourcelink.json
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep..CA8BDEA1.Up2Date
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\refint\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Application\obj\Debug\net8.0\ref\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.deps.json
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.sourcelink.json
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep..CA8BDEA1.Up2Date
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\refint\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Application\obj\Debug\net8.0\ref\OrduCep.Application.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.deps.json
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\bin\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.csproj.AssemblyReference.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.AssemblyInfoInputs.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.AssemblyInfo.cs
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.csproj.CoreCompileInputs.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep..CA8BDEA1.Up2Date
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\refint\OrduCep.Application.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Application\obj\Debug\net8.0\ref\OrduCep.Application.dll

@@ -1,0 +1,96 @@
+<div class="facility-view" *ngIf="facility">
+  <div class="facility-header">
+    <img
+      [src]="facility.image || '/restaurant.png'"
+      [alt]="facility.name"
+      class="facility-banner"
+    />
+    <div class="facility-title-box">
+      <h2>{{ facility.name }}</h2>
+      <p>{{ facility.desc || '' }}</p>
+    </div>
+  </div>
+
+  <div class="facility-body">
+    <!-- Services -->
+    <div class="facility-services">
+      <h3>Hizmet & Fiyat</h3>
+      <ul class="service-list">
+        <li *ngFor="let s of facility.services">
+          <span class="service-name">{{ s.serviceName }}</span>
+          <span class="service-price">{{ s.price }} TL</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Booking / Walk-in -->
+    <div class="facility-booking">
+      <ng-container *ngIf="facility.isAppointmentBased; else walkIn">
+        <h3>Randevu Saatleri</h3>
+        <div *ngIf="loading" class="loader-container">
+          <div class="spinner"></div>
+          <p>Saatler yükleniyor...</p>
+        </div>
+        <div *ngIf="!loading" class="slots-grid">
+          <div
+            *ngFor="let slot of slots; let i = index"
+            class="slot-card"
+            [ngClass]="getSlotClass(slot)"
+            (click)="handleSlotClick(slot)"
+          >
+            <div class="slot-time">{{ formatTime(slot.startTime) }}</div>
+            <div class="slot-status" [ngClass]="getSlotStatusClass(slot)">
+              {{ getSlotStatusText(slot) }}
+            </div>
+          </div>
+          <p *ngIf="slots.length === 0" class="text-muted">Uygun slot bulunamadı.</p>
+        </div>
+      </ng-container>
+
+      <ng-template #walkIn>
+        <div style="text-align: center; padding: 3rem 1.5rem; color: var(--text-secondary)">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.6">🚶</div>
+          <h3
+            style="
+              border: none;
+              justify-content: center;
+              margin-bottom: 0.5rem;
+              color: var(--text-primary);
+              font-weight: 700;
+            "
+          >
+            Randevusuz Hizmet
+          </h3>
+          <p style="max-width: 400px; margin: 0 auto; line-height: 1.7">
+            Bu tesis geliş sırasına göre hizmet vermektedir. Çalışma saatleri içerisinde ziyaret
+            edebilirsiniz.
+          </p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<!-- Reservation Modal -->
+<div class="modal-overlay" *ngIf="isModalOpen && selectedSlot">
+  <div class="modal-content fade-in">
+    <h2>Randevuyu Onayla</h2>
+    <p>
+      <strong>{{ facility?.name }}</strong> için <br />
+      <strong>{{ formatTime(selectedSlot.startTime) }}</strong> saatinde 5 dakikalık kilit
+      oluşturdunuz. Onaylamak için aşağıdaki butona basınız.
+    </p>
+    <div class="btn-group">
+      <button class="btn btn-outline" (click)="isModalOpen = false" [disabled]="actionLoading">
+        Vazgeç
+      </button>
+      <button
+        class="btn btn-primary"
+        (click)="handleConfirmReservation()"
+        [disabled]="actionLoading"
+      >
+        {{ actionLoading ? 'Onaylanıyor...' : 'Kesinleştir' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="selection-wrapper fade-in">
+  <!-- Header -->
+  <div style="text-align: center; margin-bottom: 2.5rem; animation: fadeInDown 0.8s ease-out">
+    <img
+      src="/logo.png"
+      alt="TSK"
+      style="
+        width: 100px;
+        height: auto;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.15));
+      "
+    />
+    <h1
+      style="
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      "
+    >
+      Tesis <span style="color: var(--gold)">Seçimi</span>
+    </h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem">
+      Hizmet almak istediğiniz orduevini seçiniz
+    </p>
+  </div>
+
+  <!-- Search & Sort -->
+  <div class="search-sort-container">
+    <div class="search-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="🔍 Orduevi adı veya şehir ara..."
+        [(ngModel)]="searchQuery"
+      />
+    </div>
+
+    <div class="sort-container">
+      <select class="sort-select" [(ngModel)]="sortBy">
+        <option value="rating">⭐ En Yüksek Puan</option>
+        <option value="distance" *ngIf="userLocation">📍 En Yakın</option>
+        <option value="name">🔤 Alfabetik (A-Z)</option>
+        <option value="reviews">💬 En Çok Yorumlanan</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="orduevi-cards-container">
+    <div *ngFor="let o of filteredOrduevis" class="orduevi-card" (click)="selectOrduevi(o)">
+      <div class="card-badges">
+        <span class="badge rating-badge">⭐ {{ o.averageRating | number : '1.1-1' }}</span>
+        <span class="badge distance-badge" *ngIf="o.distance">
+          {{ o.distance | number : '1.1-1' }} km
+        </span>
+      </div>
+      <h3>{{ o.name }}</h3>
+      <div class="card-footer">
+        <span>{{ o.location }}</span>
+        <span class="review-count">{{ o.reviewCount }} yorum</span>
+      </div>
+    </div>
+    <p
+      *ngIf="filteredOrduevis.length === 0"
+      style="
+        text-align: center;
+        color: var(--text-muted);
+        width: 100%;
+        grid-column: 1/-1;
+        padding: 3rem 0;
+      "
+    >
+      Arama kriterlerinize uygun tesis bulunamadı.
+    </p>
+  </div>
+
+  <!-- Logout -->
+  <div style="margin-top: 3rem">
+    <button
+      class="btn btn-outline"
+      style="color: var(--danger); border-color: rgba(239, 68, 68, 0.2)"
+      (click)="logout()"
+    >
+      Çıkış Yap
+    </button>
+  </div>
+</div>

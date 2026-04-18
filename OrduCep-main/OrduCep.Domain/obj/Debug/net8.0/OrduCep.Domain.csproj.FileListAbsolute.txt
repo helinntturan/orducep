@@ -1,0 +1,46 @@
+/home/keremduz/OrduCep/OrduCep.Domain/bin/Debug/net8.0/OrduCep.Domain.deps.json
+/home/keremduz/OrduCep/OrduCep.Domain/bin/Debug/net8.0/OrduCep.Domain.dll
+/home/keremduz/OrduCep/OrduCep.Domain/bin/Debug/net8.0/OrduCep.Domain.pdb
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/OrduCep.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/OrduCep.Domain.AssemblyInfoInputs.cache
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/OrduCep.Domain.AssemblyInfo.cs
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/OrduCep.Domain.csproj.CoreCompileInputs.cache
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/OrduCep.Domain.dll
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/refint/OrduCep.Domain.dll
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/OrduCep.Domain.pdb
+/home/keremduz/OrduCep/OrduCep.Domain/obj/Debug/net8.0/ref/OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.deps.json
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.sourcelink.json
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\refint\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Domain\obj\Debug\net8.0\ref\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.deps.json
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.sourcelink.json
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\refint\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Domain\obj\Debug\net8.0\ref\OrduCep.Domain.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.deps.json
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.AssemblyInfoInputs.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.AssemblyInfo.cs
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.csproj.CoreCompileInputs.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\refint\OrduCep.Domain.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Domain\obj\Debug\net8.0\ref\OrduCep.Domain.dll

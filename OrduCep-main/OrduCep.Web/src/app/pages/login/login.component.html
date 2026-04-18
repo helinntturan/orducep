@@ -1,0 +1,147 @@
+<div class="login-wrapper fade-in">
+  <div class="login-overlay">
+    <div class="login-box">
+      <img src="/logo.png" alt="TSK" class="login-logo" />
+      <h2>ORDUCEP</h2>
+      <p class="login-subtitle">TSK Orduevi ve Sosyal Tesisler Yönetim Sistemi</p>
+
+      <!-- LOGIN -->
+      <div class="login-form" *ngIf="authMode === 'login'">
+        <input
+          type="text"
+          class="login-input"
+          placeholder="T.C. Kimlik No"
+          [(ngModel)]="loginIdentityNo"
+        />
+        <input
+          type="password"
+          class="login-input"
+          placeholder="Şifre"
+          [(ngModel)]="loginPassword"
+        />
+
+        <button
+          class="btn btn-primary"
+          style="width: 100%; padding: 0.9rem"
+          (click)="handleLogin('user')"
+        >
+          Giriş Yap
+        </button>
+
+        <div style="display: flex; gap: 0.75rem">
+          <button class="btn btn-outline" style="flex: 1" (click)="handleLogin('admin')">
+            Admin Girişi
+          </button>
+          <button class="btn btn-outline" style="flex: 1" (click)="authMode = 'register'">
+            Kayıt Ol
+          </button>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div
+        class="login-form"
+        *ngIf="authMode === 'register'"
+        style="max-height: 68vh; overflow-y: auto; padding-right: 0.25rem"
+      >
+        <div class="register-section-title">Kişisel Bilgiler</div>
+        <input
+          type="text"
+          class="login-input"
+          placeholder="Ad *"
+          [(ngModel)]="registerForm.firstName"
+        />
+        <input
+          type="text"
+          class="login-input"
+          placeholder="Soyad *"
+          [(ngModel)]="registerForm.lastName"
+        />
+        <input
+          type="text"
+          class="login-input"
+          placeholder="T.C. Kimlik Numarası *"
+          maxlength="11"
+          [(ngModel)]="registerForm.identityNumber"
+        />
+
+        <div class="register-section-title">Hak Sahipliği</div>
+        <div style="display: flex; gap: 0.6rem">
+          <button
+            [class]="'btn ' + (!isRelative ? 'btn-primary' : 'btn-outline')"
+            style="flex: 1; font-size: 0.84rem"
+            (click)="setRelative(false)"
+          >
+            Asıl Hak Sahibiyim
+          </button>
+          <button
+            [class]="'btn ' + (isRelative ? 'btn-primary' : 'btn-outline')"
+            style="flex: 1; font-size: 0.84rem"
+            (click)="setRelative(true)"
+          >
+            Yakınıyım
+          </button>
+        </div>
+
+        <ng-container *ngIf="isRelative">
+          <select class="login-input" [(ngModel)]="registerForm.relation">
+            <option value="">-- Yakınlık Seçin --</option>
+            <option value="Eşi">Eşi</option>
+            <option value="Oğlu">Oğlu</option>
+            <option value="Kızı">Kızı</option>
+            <option value="Annesi">Annesi</option>
+            <option value="Babası">Babası</option>
+          </select>
+          <div class="register-section-title">Asıl Hak Sahibi Bilgileri</div>
+          <input
+            type="text"
+            class="login-input"
+            placeholder="Hak Sahibi T.C. *"
+            maxlength="11"
+            [(ngModel)]="registerForm.ownerTcNo"
+          />
+          <input
+            type="text"
+            class="login-input"
+            placeholder="Hak Sahibi Ad *"
+            [(ngModel)]="registerForm.ownerFirstName"
+          />
+          <input
+            type="text"
+            class="login-input"
+            placeholder="Hak Sahibi Soyad *"
+            [(ngModel)]="registerForm.ownerLastName"
+          />
+          <input
+            type="text"
+            class="login-input"
+            placeholder="Hak Sahibi Rütbe *"
+            [(ngModel)]="registerForm.ownerRank"
+          />
+        </ng-container>
+
+        <div class="register-section-title">Şifre</div>
+        <input
+          type="password"
+          class="login-input"
+          placeholder="Şifre (en az 6 karakter) *"
+          [(ngModel)]="registerForm.password"
+        />
+
+        <div style="display: flex; gap: 0.6rem; margin-top: 0.5rem">
+          <button
+            class="btn btn-primary"
+            style="flex: 1"
+            (click)="handleRegister()"
+            [disabled]="registerLoading"
+          >
+            {{ registerLoading ? 'Kaydediliyor...' : 'Kaydı Tamamla' }}
+          </button>
+          <button class="btn btn-outline" style="flex: 1" (click)="authMode = 'login'">
+            Girişe Dön
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

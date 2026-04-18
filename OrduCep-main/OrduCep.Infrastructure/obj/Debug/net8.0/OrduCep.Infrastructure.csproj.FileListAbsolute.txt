@@ -1,0 +1,70 @@
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Infrastructure.deps.json
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Infrastructure.dll
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Infrastructure.pdb
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Application.dll
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Domain.dll
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Application.pdb
+/home/keremduz/OrduCep/OrduCep.Infrastructure/bin/Debug/net8.0/OrduCep.Domain.pdb
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.csproj.AssemblyReference.cache
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.AssemblyInfoInputs.cache
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.AssemblyInfo.cs
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.csproj.CoreCompileInputs.cache
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep..10A179EF.Up2Date
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.dll
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/refint/OrduCep.Infrastructure.dll
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/OrduCep.Infrastructure.pdb
+/home/keremduz/OrduCep/OrduCep.Infrastructure/obj/Debug/net8.0/ref/OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.deps.json
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.sourcelink.json
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep..10A179EF.Up2Date
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\refint\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.pdb
+C:\Users\ASUS\Desktop\Yeni klasör\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\ref\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.deps.json
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Application.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.sourcelink.json
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep..10A179EF.Up2Date
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\refint\OrduCep.Infrastructure.dll
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.pdb
+C:\Users\ASUS\Desktop\benim angular eklediğim\OrduCep\OrduCep.Infrastructure\obj\Debug\net8.0\ref\OrduCep.Infrastructure.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.deps.json
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Infrastructure.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Application.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Domain.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Application.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\bin\Debug\net8.0\OrduCep.Domain.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.AssemblyInfo.cs
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep..10A179EF.Up2Date
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\refint\OrduCep.Infrastructure.dll
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\OrduCep.Infrastructure.pdb
+C:\Users\helin\Downloads\OrduCep-main\OrduCep-main\OrduCep.Infrastructure\obj\Debug\net8.0\ref\OrduCep.Infrastructure.dll

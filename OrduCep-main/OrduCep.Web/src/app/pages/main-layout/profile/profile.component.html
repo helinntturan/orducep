@@ -1,0 +1,80 @@
+<div class="profile-view fade-in">
+  <div class="profile-header-card">
+    <div class="profile-avatar">
+      <span>{{ userInitials }}</span>
+    </div>
+    <div class="profile-header-info">
+      <h1>{{ user?.firstName || 'Kullanıcı' }} {{ user?.lastName || '' }}</h1>
+      <p class="profile-badge">{{ relationBadge }}</p>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Personal Info Card -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <h3>👤 Kişisel Bilgiler</h3>
+      </div>
+      <div class="profile-info-list">
+        <div class="profile-info-row">
+          <span class="profile-info-label">Ad Soyad</span>
+          <span class="profile-info-value"
+            >{{ user?.firstName || '-' }} {{ user?.lastName || '-' }}</span
+          >
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">T.C. Kimlik No</span>
+          <span class="profile-info-value">{{ maskedIdentity }}</span>
+        </div>
+        <div class="profile-info-row">
+          <span class="profile-info-label">Hak Sahipliği</span>
+          <span class="profile-info-value">{{ user?.relation || 'Kendisi' }}</span>
+        </div>
+        <ng-container *ngIf="user?.relation !== 'Kendisi' && user?.ownerFirstName">
+          <div class="profile-info-row">
+            <span class="profile-info-label">Hak Sahibi</span>
+            <span class="profile-info-value"
+              >{{ user?.ownerFirstName }} {{ user?.ownerLastName || '' }}</span
+            >
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">Hak Sahibi Rütbe</span>
+            <span class="profile-info-value">{{ user?.ownerRank || '-' }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Reservations Card -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <h3>📅 Randevularım</h3>
+        <span class="profile-res-count">{{ reservations.length }}</span>
+      </div>
+      <div *ngIf="reservations.length === 0" class="profile-empty">
+        <div class="profile-empty-icon">📋</div>
+        <p>Henüz randevunuz bulunmamaktadır.</p>
+        <p style="font-size: 0.82rem; color: var(--text-muted)">
+          Sol menüden bir hizmet birimi seçerek randevu alabilirsiniz.
+        </p>
+      </div>
+      <div *ngIf="reservations.length > 0" class="profile-res-list">
+        <div *ngFor="let res of reservations" class="profile-res-item">
+          <div class="profile-res-info">
+            <div class="profile-res-name">{{ res.facilityName }}</div>
+            <div class="profile-res-detail">
+              📍 {{ res.ordueviName }} &nbsp;·&nbsp; 🕐
+              {{ formatTime(res.startTime) }} &nbsp;·&nbsp; 📆 {{ res.date }}
+            </div>
+          </div>
+          <div class="profile-res-actions">
+            <span class="profile-res-status confirmed">Onaylandı</span>
+            <button class="btn btn-outline profile-cancel-btn" (click)="cancelReservation(res.id)">
+              İptal Et
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
